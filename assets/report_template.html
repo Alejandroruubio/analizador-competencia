@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>__TITULO__</title>
+<style>
+/* ═══════════════════════════════════════════════════════════════
+   Blanco y negro. Sin acento de color: la jerarquía se hace con
+   escala, peso, espacio y con paneles invertidos a sangre.
+   Los paneles negros son además los puntos de corte del scroll:
+   este informe se graba en vídeo tanto como se lee.
+   ═══════════════════════════════════════════════════════════════ */
+:root{
+  --papel:#fff; --tinta:#0a0a0a; --gris:#6f6f6f; --tenue:#a8a8a8;
+  --linea:#e6e6e6; --dura:#0a0a0a; --tinte:#f4f4f4;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif;
+  --serif:ui-serif,"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,monospace;
+  --max:1180px; --e:cubic-bezier(.22,1,.36,1);
+}
+@media (prefers-color-scheme:dark){
+  :root{ --papel:#0a0a0a; --tinta:#f4f4f4; --gris:#8f8f8f; --tenue:#5c5c5c;
+         --linea:#232323; --dura:#f4f4f4; --tinte:#161616; }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--papel);color:var(--tinta);font-family:var(--sans);
+  font-size:16px;line-height:1.6;font-feature-settings:"tnum" 1,"kern" 1;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden}
+.env{max-width:var(--max);margin:0 auto;padding:0 40px}
+@media(max-width:700px){.env{padding:0 20px}}
+
+/* ── revelado al hacer scroll: lo que da vida a la grabación ── */
+[data-rev]{opacity:0;transform:translateY(22px);
+  transition:opacity .75s var(--e),transform .75s var(--e)}
+[data-rev].on{opacity:1;transform:none}
+
+/* ── panel invertido a sangre: los puntos de corte ── */
+.tinta{background:var(--tinta);color:var(--papel);
+  --linea:rgba(255,255,255,.17);--gris:#a0a0a0;--tenue:#6a6a6a;
+  --dura:var(--papel);--tinte:rgba(255,255,255,.06)}
+.tinta a{color:inherit}
+
+/* ══════════════ portada ══════════════ */
+.portada{padding:clamp(84px,13vh,150px) 0 clamp(52px,7vh,86px)}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.24em;text-transform:uppercase;
+  color:var(--gris);margin:0 0 clamp(26px,4vh,44px)}
+h1{font-family:var(--serif);font-size:clamp(52px,11.5vw,150px);line-height:.9;
+  letter-spacing:-.035em;margin:0 0 clamp(24px,3.4vh,40px);font-weight:400;text-wrap:balance}
+.handles{display:flex;flex-wrap:wrap;gap:8px 26px;font-family:var(--mono);font-size:12px;
+  color:var(--gris);margin-bottom:clamp(34px,5vh,60px);letter-spacing:.04em}
+.handles b{color:var(--tinta);font-weight:500}
+.veredicto{font-family:var(--serif);font-size:clamp(19px,2.5vw,29px);line-height:1.38;
+  max-width:28em;margin:0;font-weight:400;text-wrap:pretty}
+.veredicto+.veredicto{margin-top:clamp(16px,2.4vh,26px)}
+
+/* ══════════════ cifras a sangre ══════════════ */
+.tablero{padding:clamp(56px,9vh,104px) 0}
+.tablero .rej{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,208px),1fr));
+  gap:1px;background:var(--linea)}
+.cifra{padding:clamp(20px,3vh,34px) 26px clamp(24px,4vh,44px) 0;background:var(--tinta);
+  min-width:0;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-start}
+.tablero:not(.tinta) .cifra{background:var(--papel)}
+.cifra .n{font-size:calc(clamp(40px,5.6vw,84px) * var(--esc,1));line-height:.88;
+  letter-spacing:-.045em;font-weight:200;font-variant-numeric:tabular-nums;display:block;
+  white-space:nowrap}
+.cifra .n.nulo{font-size:clamp(16px,2vw,24px);color:var(--tenue);font-weight:300;
+  line-height:1.7;white-space:normal;--esc:1}
+.cifra .l{font-family:var(--mono);font-size:10px;letter-spacing:.17em;text-transform:uppercase;
+  color:var(--gris);margin-top:14px;line-height:1.5}
+
+/* ══════════════ aperturas de sección ══════════════ */
+section{padding:clamp(70px,11vh,128px) 0;border-bottom:1px solid var(--linea)}
+section.tinta{border-bottom:0}
+.abre{display:flex;align-items:baseline;gap:clamp(14px,2.4vw,30px);margin-bottom:clamp(12px,2vh,20px)}
+.abre .num{font-family:var(--mono);font-size:clamp(11px,1.3vw,14px);letter-spacing:.2em;
+  color:var(--gris);flex:none}
+h2{font-family:var(--serif);font-size:clamp(34px,6.4vw,78px);letter-spacing:-.03em;line-height:.98;
+  margin:0;font-weight:400;text-wrap:balance}
+.sub{color:var(--gris);font-size:clamp(14px,1.6vw,17px);margin:0 0 clamp(34px,5vh,54px);
+  max-width:44em;line-height:1.55}
+h3{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--gris);margin:clamp(40px,6vh,62px) 0 18px;font-weight:600}
+h3:first-child{margin-top:0}
+
+/* ══════════════ gráfico de índices ══════════════ */
+.perfil{display:flex;align-items:flex-end;gap:2px;height:clamp(130px,20vh,190px);
+  margin-bottom:clamp(30px,4.6vh,50px);border-bottom:2px solid var(--dura)}
+.perfil i{flex:1;background:var(--linea);min-height:2px;transform-origin:bottom;
+  transform:scaleY(0);transition:transform .9s var(--e)}
+.on .perfil i{transform:scaleY(1)}
+.perfil i.out{background:var(--dura)}
+
+/* ══════════════ piezas ══════════════ */
+.pieza{display:grid;grid-template-columns:clamp(66px,8vw,104px) clamp(88px,11vw,132px) 1fr;
+  gap:clamp(18px,2.6vw,34px);padding:clamp(24px,3.6vh,38px) 0;
+  border-top:1px solid var(--linea);align-items:start}
+.pieza:last-of-type{border-bottom:1px solid var(--linea)}
+@media(max-width:720px){.pieza{grid-template-columns:56px 1fr}.pieza .cartel{display:none}}
+.idx{font-size:clamp(28px,4.4vw,52px);line-height:.9;font-weight:200;letter-spacing:-.04em;
+  font-variant-numeric:tabular-nums}
+.idx small{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.16em;
+  color:var(--gris);margin-top:10px;text-transform:uppercase;font-weight:600}
+.idx.out{font-weight:500}
+.idx.out:after{content:"";display:block;width:26px;height:3px;background:var(--dura);margin-top:12px}
+.cartel{background:var(--tinte);border:1px solid var(--linea);overflow:hidden}
+.cartel img{width:100%;display:block;filter:grayscale(1) contrast(1.06)}
+.meta{font-family:var(--mono);font-size:10.5px;color:var(--gris);display:flex;flex-wrap:wrap;
+  gap:5px 15px;margin-bottom:12px;letter-spacing:.04em}
+.tag{border:1px solid var(--linea);padding:2px 8px;font-size:9.5px;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--gris)}
+.tag.on{border-color:var(--dura);color:var(--tinta);border-width:1.5px}
+.hook{font-family:var(--serif);font-size:clamp(17px,2.1vw,24px);line-height:1.34;margin:0 0 12px}
+.cap{font-size:13px;color:var(--gris);margin:0 0 12px;white-space:pre-wrap;
+  max-height:4.4em;overflow:hidden}
+.tira{display:flex;gap:4px;margin:14px 0 4px;overflow-x:auto;padding-bottom:4px}
+.tira img{height:clamp(88px,12vh,124px);width:auto;flex:0 0 auto;border:1px solid var(--linea);
+  filter:grayscale(1) contrast(1.06)}
+details{margin-top:12px}
+summary{cursor:pointer;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--gris);list-style:none;user-select:none}
+summary::-webkit-details-marker{display:none}
+summary:before{content:"+ "}
+details[open] summary:before{content:"− "}
+summary:hover{color:var(--tinta)}
+summary:focus-visible{outline:2px solid var(--dura);outline-offset:3px}
+.trans{font-size:13.5px;line-height:1.75;color:var(--gris);margin-top:16px;padding-left:20px;
+  border-left:2px solid var(--linea);max-width:56em}
+a{color:inherit;text-decoration:none;border-bottom:1px solid var(--linea)}
+a:hover{border-color:var(--dura)}
+
+/* ══════════════ tablas ══════════════ */
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-family:var(--mono);font-size:9.5px;letter-spacing:.17em;
+  text-transform:uppercase;color:var(--gris);font-weight:600;padding:0 14px 13px 0;
+  border-bottom:2px solid var(--dura)}
+td{padding:16px 14px 16px 0;border-bottom:1px solid var(--linea);vertical-align:top}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap;font-family:var(--mono)}
+.barra{height:10px;background:var(--tinte);position:relative;min-width:60px}
+.barra i{position:absolute;inset:0 auto 0 0;background:var(--dura);display:block;width:0;
+  transition:width 1.1s var(--e)}
+.on .barra i{width:var(--w)}
+
+/* ══════════════ gantt de longevidad ══════════════ */
+.gantt{display:flex;flex-direction:column;gap:2px;position:relative;
+  margin:clamp(26px,4vh,44px) 0 0}
+.gantt i{height:4px;background:var(--gris);border-radius:2px;transform-origin:left;
+  transform:scaleX(0);transition:transform .5s var(--e)}
+.on .gantt i{transform:scaleX(1)}
+.gantt i.ganador{background:var(--dura);height:6px}
+.umbral{position:absolute;top:-10px;bottom:-10px;width:2px;background:var(--dura);opacity:.55}
+.umbral span{position:absolute;top:-4px;left:12px;font-family:var(--mono);font-size:10px;
+  letter-spacing:.15em;text-transform:uppercase;white-space:nowrap;color:var(--gris)}
+
+/* ══════════════ cadencia mensual ══════════════ */
+.cadencia{display:flex;align-items:flex-end;gap:clamp(5px,1.2vw,16px);
+  height:clamp(120px,18vh,180px);border-bottom:2px solid var(--dura);margin-top:8px}
+.cadencia div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;
+  position:relative}
+.cadencia u{display:block;background:var(--dura);text-decoration:none;height:0;
+  transition:height 1s var(--e)}
+.on .cadencia u{height:var(--h)}
+.cadencia b{position:absolute;bottom:calc(100% + 8px);left:0;right:0;text-align:center;
+  font-family:var(--mono);font-size:11px;font-weight:400;font-variant-numeric:tabular-nums}
+.cadencia-x{display:flex;gap:clamp(5px,1.2vw,16px);padding-top:11px}
+.cadencia-x span{flex:1;text-align:center;font-family:var(--mono);font-size:10px;
+  color:var(--gris);letter-spacing:.08em;text-transform:uppercase}
+
+/* ══════════════ anuncios ══════════════ */
+.ad{display:grid;grid-template-columns:clamp(74px,9vw,116px) 1fr;gap:clamp(18px,2.6vw,32px);
+  padding:clamp(22px,3.2vh,34px) 0;border-top:1px solid var(--linea)}
+.ad:last-of-type{border-bottom:1px solid var(--linea)}
+@media(max-width:720px){.ad{grid-template-columns:1fr}.ad .cartel{display:none}}
+.dias{font-size:clamp(26px,3.8vw,44px);font-weight:200;letter-spacing:-.04em;line-height:.9;
+  font-variant-numeric:tabular-nums}
+.dias small{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.15em;
+  text-transform:uppercase;color:var(--gris);margin-top:9px;font-weight:600}
+.copy{font-size:14.5px;white-space:pre-wrap;margin:0 0 12px;max-height:8.4em;overflow:hidden;
+  line-height:1.55}
+
+/* ══════════════ hoja de contactos ══════════════ */
+.contactos{display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(74px,8vw,108px),1fr));
+  gap:3px}
+.contactos img{width:100%;aspect-ratio:9/16;object-fit:cover;display:block;
+  filter:grayscale(1) contrast(1.1);opacity:0;transform:scale(.9);
+  transition:opacity .5s var(--e),transform .5s var(--e)}
+.on .contactos img{opacity:1;transform:none}
+
+/* ══════════════ embudo ══════════════ */
+.flujo{position:relative;margin-top:clamp(26px,4vh,44px)}
+.pista{position:absolute;top:-24px;left:0;right:0;height:2px;background:var(--linea)}
+.pista i{position:absolute;top:-4px;left:0;width:10px;height:10px;border-radius:50%;
+  background:var(--dura);opacity:0}
+.on .pista i{animation:recorre 2.8s var(--e) .2s forwards}
+@keyframes recorre{0%{left:0;opacity:0}9%{opacity:1}91%{opacity:1}
+  100%{left:calc(100% - 10px);opacity:0}}
+.nodo{display:grid;grid-template-columns:clamp(104px,13vw,168px) 1fr;gap:clamp(18px,2.6vw,32px);
+  padding:clamp(20px,3vh,30px) 0;border-top:1px solid var(--linea)}
+.nodo:last-child{border-bottom:1px solid var(--linea)}
+@media(max-width:720px){.nodo{grid-template-columns:1fr}}
+.nodo .shot{border:1px solid var(--linea);background:var(--tinte);overflow:hidden;max-height:210px}
+.nodo .shot img{width:100%;display:block;filter:grayscale(1)}
+.paso{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;
+  font-weight:600;border:2px solid var(--dura);padding:4px 11px;display:inline-block;
+  margin-bottom:12px}
+.ruta{font-family:var(--mono);font-size:11.5px;color:var(--gris);word-break:break-all;
+  margin-bottom:10px;letter-spacing:.02em}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:13px}
+.pill{font-family:var(--mono);font-size:10px;border:1px solid var(--linea);padding:3px 9px;
+  color:var(--gris);letter-spacing:.06em}
+
+/* ══════════════ heatmap ══════════════ */
+.heat{display:grid;grid-template-columns:32px repeat(24,1fr);gap:2px;font-family:var(--mono);
+  font-size:9px;color:var(--gris);margin-top:10px}
+.heat i{aspect-ratio:1;background:var(--tinte);display:block}
+.heat .h{display:flex;align-items:center;height:100%}
+
+/* ══════════════ bloques de listas ══════════════ */
+.bloques{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:0}
+.bloque{padding:clamp(24px,3.4vh,34px) 30px clamp(24px,3.4vh,34px) 0;
+  border-top:3px solid var(--dura)}
+.bloque h4{font-family:var(--mono);font-size:10.5px;letter-spacing:.17em;text-transform:uppercase;
+  margin:0 0 20px;font-weight:600}
+.bloque ul{margin:0;padding:0}
+.bloque li{margin-bottom:18px;font-size:14.5px;line-height:1.55;list-style:none}
+.bloque em{display:block;color:var(--gris);font-style:normal;font-size:13px;margin-top:5px}
+.ev{font-family:var(--mono);font-size:9.5px;color:var(--tenue);margin-top:6px;letter-spacing:.06em}
+.hipo{border-left:3px solid var(--linea);padding-left:20px;color:var(--gris);font-size:14.5px;
+  margin-top:12px;line-height:1.55}
+.aviso{background:var(--tinte);padding:18px 22px;font-size:13px;color:var(--gris);
+  margin:26px 0;border-left:3px solid var(--dura)}
+.nada{color:var(--tenue);font-style:italic;font-size:13.5px}
+footer{padding:clamp(46px,7vh,70px) 0 clamp(70px,10vh,110px);font-family:var(--mono);
+  font-size:10.5px;color:var(--tenue);line-height:2.1;letter-spacing:.04em}
+
+/* barra de progreso: marca el avance en la grabación */
+.prog{position:fixed;top:0;left:0;height:3px;background:var(--tinta);z-index:99;width:0}
+
+@media print{
+  body{font-size:10.5pt}.env{max-width:none;padding:0}
+  section{padding:22px 0;break-inside:avoid;border-bottom:1px solid #ddd}
+  .pieza,.ad,.nodo{break-inside:avoid}
+  details{display:none}.portada{padding:0 0 20px}.prog{display:none}
+  [data-rev]{opacity:1;transform:none}
+  .tinta{background:#fff;color:#000;-webkit-print-color-adjust:exact}
+  .perfil i,.gantt i,.cadencia u,.barra i,.contactos img{transform:none!important;
+    transition:none!important;opacity:1!important}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  [data-rev]{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="prog" id="prog" aria-hidden="true"></div>
+<script type="application/json" id="dossier">__DOSSIER__</script>
+<div id="app"></div>
+<script>
+const D = JSON.parse(document.getElementById('dossier').textContent)
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))
+const num = n => n == null ? null : n.toLocaleString('es-ES')
+const fecha = f => f ? new Date(f).toLocaleDateString('es-ES',{day:'numeric',month:'short',year:'2-digit'}) : '—'
+const nada = t => `<p class="nada">${t}</p>`
+const img = s => s ? `<img loading="lazy" src="${s}" alt="">` : ''
+const mediana = a => { const v = a.filter(x => x != null).sort((x, y) => x - y)
+  if (!v.length) return null
+  const m = v.length >> 1
+  return v.length % 2 ? v[m] : Math.round((v[m - 1] + v[m]) / 2) }
+
+const P = D.perfiles || [], PZ = D.piezas || [], AD = D.anuncios || []
+const S = D.sintesis || {}, EM = D.embudo || {}
+
+let n = 0
+const sec = (id, tinta, titulo, sub, cuerpo) => cuerpo
+  ? `<section id="${id}"${tinta ? ' class="tinta"' : ''} data-rev><div class="env">
+      <div class="abre"><span class="num">${String(++n).padStart(2,'0')}</span><h2>${titulo}</h2></div>
+      ${sub ? `<p class="sub">${sub}</p>` : '<div style="height:26px"></div>'}${cuerpo}</div></section>` : ''
+
+/* ═════════ portada ═════════ */
+const nombre = D.competidor?.nombre || P[0]?.nombre || P[0]?.handle || 'Competidor'
+const seg = P.reduce((a, x) => a + (x.seguidores || 0), 0) || null
+let H = `<header class="portada" data-rev><div class="env">
+  <p class="kicker">Radiografía de competidor · ${fecha(D.meta?.generado)} · profundidad ${esc(D.meta?.profundidad||'—')}</p>
+  <h1>${esc(nombre)}</h1>
+  <div class="handles">${P.map(p => `<span><b>${esc(p.handle)}</b> ${esc(p.plataforma)}${
+    p.seguidores ? ` · ${num(p.seguidores)} seg.` : ''}</span>`).join('')}${
+    D.competidor?.web ? `<span><b>${esc(D.competidor.web)}</b></span>` : ''}</div>
+  ${(S.veredicto || []).map(v => `<p class="veredicto">${esc(v)}</p>`).join('')
+    || nada('Sin veredicto: rellena sintesis.veredicto en el dossier.')}
+</div></header>`
+
+/* ═════════ tablero de cifras, a sangre ═════════ */
+const outliers = PZ.filter(p => p.outlier).length
+const ganadores = AD.filter(a => a.ganador).length
+const vidaMed = mediana(AD.map(a => a.dias_activo))
+const activos = AD.filter(a => a.estado === 'activo').length
+const escalaCifra = txt => { const n = String(txt).length
+  return n <= 2 ? 1 : n <= 3 ? .88 : n <= 4 ? .76 : n <= 6 ? .58 : .46 }
+const cifra = (v, l) => {
+  const txt = v == null ? 'sin dato' : (typeof v === 'number' ? num(v) : String(v))
+  return `<div class="cifra"><span class="n${v==null?' nulo':''}" style="--esc:${escalaCifra(txt)}"${
+    typeof v === 'number' ? ` data-cuenta="${v}">0` : `>${esc(txt)}`}</span><span class="l">${l}</span></div>`
+}
+H += `<div class="tablero tinta" data-rev><div class="env"><div class="rej">
+  ${cifra(seg, 'Seguidores')}
+  ${cifra(PZ.length, 'Piezas')}
+  ${cifra(outliers, 'Outliers ≥2,5×')}
+  ${cifra(AD.length, 'Anuncios')}
+  ${cifra(activos, 'Activos hoy')}
+  ${cifra(vidaMed != null ? vidaMed + ' d' : null, 'Vida mediana')}
+  ${cifra((EM.nodos || []).length, 'Nodos del embudo')}
+</div></div></div>`
+
+/* ═════════ orgánico ═════════ */
+function pieza (p) {
+  const m = p.metricas || {}, me = p.media || {}
+  const t = p.transcripcion?.texto
+  const tira = [...(me.frames_hook || []), ...(me.frames_escena || [])].slice(0, 10)
+  return `<article class="pieza">
+    <div class="idx${p.outlier?' out':''}">${p.indice != null ? p.indice.toFixed(1)+'×' : '—'}<small>índice</small></div>
+    <div class="cartel">${img(me.thumb || me.frames_hook?.[0])}</div>
+    <div>
+      <div class="meta">
+        <span class="tag${p.outlier?' on':''}">${esc(p.tipo)}</span><span>${esc(p.plataforma)}</span>
+        <span>${fecha(p.fecha)}</span>
+        ${m.views!=null?`<span>${num(m.views)} views</span>`:'<span>views: sin dato</span>'}
+        ${m.likes!=null?`<span>${num(m.likes)} likes</span>`:''}
+        ${m.comments!=null?`<span>${num(m.comments)} com.</span>`:''}
+        ${p.duracion_s?`<span>${Math.round(p.duracion_s)}s</span>`:''}
+        ${p.cortes_por_min?`<span>${p.cortes_por_min} cortes/min</span>`:''}
+        ${p.reciente?'<span class="tag">reciente · aún acumulando</span>':''}
+        ${p.anomalo?'<span class="tag on">índice anómalo · probable promoción de pago</span>':''}
+        ${p.dm_keyword?`<span class="tag on">DM: ${esc(p.dm_keyword)}</span>`:''}
+      </div>
+      ${p.hook?.texto_3s?`<p class="hook">${esc(p.hook.texto_3s)}</p>`:''}
+      ${p.hook?.tipo?`<div class="meta"><span class="tag">${esc(p.hook.tipo)}</span></div>`:''}
+      ${p.titulo?`<p class="cap">${esc(p.titulo)}</p>`:''}
+      ${p.caption?`<p class="cap">${esc(p.caption.slice(0,300))}</p>`:''}
+      ${tira.length?`<div class="tira">${tira.map(img).join('')}</div>`:''}
+      <div class="meta">${p.url?`<a href="${esc(p.url)}" target="_blank" rel="noopener">ver original ↗</a>`:''}</div>
+      ${t?`<details><summary>Transcripción · ${t.split(/\s+/).length} palabras</summary><div class="trans">${esc(t)}</div></details>`:''}
+    </div></article>`
+}
+const rank = PZ.filter(p => p.indice != null).sort((a, b) => b.indice - a.indice)
+const topInd = Math.max(...rank.map(p => p.indice), 1)
+H += sec('organico', false, 'Lo que mejor les funciona',
+  'Ordenado por índice normalizado: views divididas por la mediana de las piezas vecinas en el tiempo y del mismo formato. Un 3× en una cuenta pequeña dice más que un pico antiguo.',
+  rank.length
+   ? `<div class="perfil">${rank.map(p =>
+        `<i class="${p.outlier?'out':''}" style="height:${Math.max(2,Math.round(p.indice/topInd*100))}%;transition-delay:${Math.min(600,rank.indexOf(p)*14)}ms"></i>`).join('')}</div>`
+     + rank.slice(0, 40).map(pieza).join('')
+   : nada('Sin piezas con métricas.'))
+
+/* ═════════ hooks ═════════ */
+const hk = (S.hooks || []).slice().sort((a,b) => (b.indice_medio||0) - (a.indice_medio||0) || (b.n||0) - (a.n||0))
+const hkMax = Math.max(...hk.map(h => h.indice_medio || h.n || 0), 1)
+H += sec('hooks', false, 'Anatomía del hook',
+  'Los primeros 3 segundos, clasificados. Con menos de 3 piezas de un tipo no hay patrón, hay accidente.',
+  hk.length ? `<table><thead><tr><th>Tipo</th><th>Piezas</th><th>Índice medio</th>
+    <th style="width:32%">Rendimiento</th><th>Ejemplo</th></tr></thead><tbody>
+    ${hk.map(h => `<tr><td><b>${esc(h.tipo)}</b></td>
+      <td class="n">${h.n ?? '—'}${h.n<3?' <span class="tag">flojo</span>':''}</td>
+      <td class="n">${h.indice_medio!=null?h.indice_medio.toFixed(2)+'×':'—'}</td>
+      <td><span class="barra"><i style="--w:${Math.round((h.indice_medio||h.n||0)/hkMax*100)}%"></i></span></td>
+      <td>${esc(h.ejemplo||'')}</td></tr>`).join('')}</tbody></table>` : '')
+
+/* ═════════ ángulos ═════════ */
+const an = S.angulos || []
+const anMax = Math.max(...an.map(a => a.indice_medio || a.n || 0), 1)
+H += sec('angulos', false, 'Ángulos',
+  'El eje narrativo desde el que justifican la oferta, ordenado por lo que rinde.',
+  an.length ? `<table><thead><tr><th>Ángulo</th><th>Piezas</th><th>Índice</th>
+    <th style="width:30%">Peso</th><th>Evidencia</th></tr></thead><tbody>
+    ${an.map(a => `<tr><td><b>${esc(a.angulo)}</b></td><td class="n">${a.n??'—'}</td>
+      <td class="n">${a.indice_medio!=null?a.indice_medio.toFixed(2)+'×':'—'}</td>
+      <td><span class="barra"><i style="--w:${Math.round((a.indice_medio||a.n||0)/anMax*100)}%"></i></span></td>
+      <td class="ev">${(a.evidencia||[]).slice(0,5).map(esc).join(' · ')}</td></tr>`).join('')}
+    </tbody></table>` : '')
+
+/* ═════════ longevidad · el panel que más dice ═════════ */
+const dur = AD.map(a => a.dias_activo).filter(x => x != null).sort((a, b) => b - a)
+const UMBRAL = 45
+const escala = Math.max(UMBRAL * 1.12, dur[0] || UMBRAL)
+const viejos = dur.filter(d => d >= UMBRAL).length
+H += sec('longevidad', true, dur.length
+  ? `${AD.length} anuncios. ${viejos ? `${viejos} pasaron de ${UMBRAL} días.` : 'Ninguno escaló.'}`
+  : 'Longevidad',
+  `Cada barra es un anuncio, larga según los días que estuvo vivo. Nadie deja corriendo un anuncio que pierde dinero: la longevidad es la única métrica de rendimiento que la biblioteca regala.${
+   dur.length?` Mediana: <b>${mediana(dur)} días</b>. Máximo: <b>${dur[0]} días</b>.`:''}`,
+  dur.length ? `<div class="gantt">
+    <div class="umbral" style="left:${Math.round(UMBRAL/escala*100)}%"><span>← umbral de ganador · ${UMBRAL} días</span></div>
+    ${dur.map((d, i) => `<i class="${d>=UMBRAL?'ganador':''}" style="width:${
+      Math.max(.4, d/escala*100)}%;transition-delay:${Math.min(900, i*7)}ms"></i>`).join('')}
+  </div>` : '')
+
+/* ═════════ cadencia ═════════ */
+const meses = {}
+for (const a of AD) if (a.inicio) meses[a.inicio.slice(0,7)] = (meses[a.inicio.slice(0,7)] || 0) + 1
+const mk = Object.keys(meses).sort(), mMax = Math.max(...Object.values(meses), 1)
+const MES = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic']
+const pe = S.periodicidad || {}
+const hm = pe.heatmap, dias7 = ['L','M','X','J','V','S','D']
+let heat = ''
+if (Array.isArray(hm) && hm.length === 7) {
+  const mx = Math.max(1, ...hm.flat())
+  heat = `<div class="heat"><div></div>${Array.from({length:24},(_,h)=>`<div class="h">${h%3===0?h:''}</div>`).join('')}
+    ${hm.map((f,i)=>`<div class="h">${dias7[i]}</div>${f.map(v=>
+      `<i style="background:${v?`color-mix(in srgb, var(--dura) ${Math.round(14+86*v/mx)}%, transparent)`:'var(--tinte)'}"></i>`).join('')}`).join('')}</div>`
+}
+H += sec('cadencia', false, 'Cadencia',
+  pe.notas ? esc(pe.notas) : 'A qué ritmo publican y a qué ritmo testean creativos.',
+  (mk.length || heat || Object.keys(pe.por_semana||{}).length) ? `
+  ${mk.length ? `<h3>Anuncios lanzados por mes</h3>
+    <div class="cadencia">${mk.map((k,i)=>`<div><b>${meses[k]}</b><u style="--h:${
+      Math.round(meses[k]/mMax*100)}%;transition-delay:${i*70}ms"></u></div>`).join('')}</div>
+    <div class="cadencia-x">${mk.map(k=>`<span>${MES[+k.slice(5,7)-1]}</span>`).join('')}</div>` : ''}
+  ${Object.keys(pe.por_semana||{}).length ? `<h3>Publicaciones por semana</h3><table><tbody>${
+    Object.entries(pe.por_semana).map(([k,v])=>`<tr><td style="width:180px"><b>${esc(k)}</b></td>
+      <td class="n">${v}</td><td><span class="barra"><i style="--w:${
+      Math.min(100, v/Math.max(...Object.values(pe.por_semana))*100)}%"></i></span></td></tr>`).join('')}
+    </tbody></table>` : ''}
+  ${heat ? `<h3>Día y hora</h3>${heat}<p class="ev" style="margin-top:14px">Intensidad = número de publicaciones. Todo clavado a la misma hora suele significar programación automática.</p>` : ''}
+  ${(pe.huecos||[]).length ? `<h3>Huecos</h3><div class="bloque" style="border-top:0;padding-top:0"><ul>${
+    pe.huecos.map(h=>`<li>${esc(h)}</li>`).join('')}</ul></div>` : ''}` : '')
+
+/* ═════════ anuncios ═════════ */
+function ad (a) {
+  const me = a.media || {}
+  const tira = [...(me.frames_hook || []), ...(me.frames_escena || [])].slice(0, 8)
+  return `<article class="ad">
+    <div><div class="dias">${a.dias_activo != null ? a.dias_activo + 'd' : '—'}<small>en circulación</small></div>
+      <div class="cartel" style="margin-top:16px">${img(me.thumb || me.frames_hook?.[0])}</div></div>
+    <div>
+      <div class="meta">
+        ${a.ganador?'<span class="tag on">ganador</span>':''}
+        <span class="tag">${esc(a.estado)}</span>
+        ${a.dinamico?'<span class="tag">catálogo dinámico</span>':''}
+        <span>${esc(a.tipo_media)}</span>
+        <span>${fecha(a.inicio)}${a.fin?' → '+fecha(a.fin):' → hoy'}</span>
+        ${a.n_variantes>1?`<span>${a.n_variantes} variantes · grupo ${esc(a.grupo)}</span>`:''}
+        ${(a.plataformas||[]).length?`<span>${a.plataformas.join(' · ')}</span>`:''}
+      </div>
+      ${a.copy_primario?`<p class="copy">${esc(a.copy_primario)}</p>`:''}
+      ${a.hook?.texto_3s?`<p class="hook">${esc(a.hook.texto_3s)}</p>`:''}
+      ${a.titular?`<div class="meta"><span class="tag">titular</span><span>${esc(a.titular)}</span></div>`:''}
+      <div class="meta">${a.cta?`<span class="tag">${esc(a.cta)}</span>`:''}
+        ${a.destino?`<a href="${esc(a.destino)}" target="_blank" rel="noopener">${esc(a.destino.slice(0,72))} ↗</a>`
+          :'<span>sin destino · lead-gen nativo o DM</span>'}</div>
+      ${tira.length?`<div class="tira">${tira.map(img).join('')}</div>`:''}
+      ${a.transcripcion?.texto?`<details><summary>Transcripción · ${a.transcripcion.texto.split(/\s+/).length} palabras</summary><div class="trans">${esc(a.transcripcion.texto)}</div></details>`:''}
+    </div></article>`
+}
+const ads = AD.slice().sort((a, b) => (b.dias_activo || 0) - (a.dias_activo || 0))
+H += sec('ads', false, 'Publicidad',
+  'Ordenado por días activo, no por fecha: ordenar por fecha enseña lo que están probando esta semana; ordenar por longevidad enseña lo que les da dinero.',
+  ads.length ? ads.slice(0, 40).map(ad).join('') : nada('Sin anuncios en la Ads Library para el país consultado.'))
+
+/* ═════════ hoja de contactos ═════════ */
+const frames = [...PZ, ...AD].flatMap(x => (x.media || {}).frames_hook || []).filter(Boolean).slice(0, 72)
+H += sec('contactos', true, 'Los primeros 3 segundos',
+  'Todos los arranques, uno al lado del otro. El patrón está en la repetición: si dieciocho de veinte abren igual, aquí se ve sin leer nada.',
+  frames.length ? `<div class="contactos">${frames.map((f, i) =>
+    `<img loading="lazy" src="${f}" alt="" style="transition-delay:${Math.min(900, i*18)}ms">`).join('')}</div>` : '')
+
+/* ═════════ embudo ═════════ */
+const nodos = EM.nodos || []
+H += sec('embudo', false, 'El embudo',
+  EM.arquetipo ? `Arquetipo: <b>${esc(EM.arquetipo)}</b>. Cada salto rastreado con navegador real.`
+               : 'Cada salto rastreado con navegador real: redirects, captura, CTA, campos, precio y píxeles.',
+  nodos.length
+   ? (EM.sin_rastrear||[]).map(s=>`<div class="aviso"><b>${esc(s.motivo)}</b> — ${esc(s.detalle)}. No se rastrea: interactuar con la cuenta del competidor no es observar.</div>`).join('')
+     + `<div class="flujo"><div class="pista"><i></i></div>` + nodos.map(x => `<article class="nodo">
+      <div class="shot">${img(x.captura)}</div>
+      <div><span class="paso">${esc(x.tipo)}</span>
+        ${x.h1||x.titulo?`<p class="hook">${esc(x.h1||x.titulo)}</p>`:''}
+        <div class="ruta">${esc(x.url_final || x.url)}</div>
+        ${x.redirects?.length>1?`<div class="meta"><span>${x.redirects.length} saltos de redirección</span></div>`:''}
+        <div class="meta">
+          ${x.precio_visible?`<span class="tag on">${esc(x.precio_visible)}</span>`:'<span>sin precio visible</span>'}
+          ${x.precio_ancla?`<span>ancla ${esc(x.precio_ancla)}</span>`:''}
+          ${x.formulario?`<span>formulario · ${x.formulario.campos.length} campos</span>`:''}
+          ${x.vsl?'<span class="tag">reproductor grande</span>':''}
+          ${(x.urgencia||[]).length?`<span class="tag">urgencia: ${esc(x.urgencia[0])}</span>`:''}</div>
+        ${x.cta_principal?`<div class="meta"><span class="tag">CTA</span><span><b>${esc(x.cta_principal.texto)}</b> → ${esc((x.cta_principal.destino||'').slice(0,62))}</span></div>`:''}
+        ${x.formulario?`<div class="meta"><span>pide: ${x.formulario.campos.slice(0,10).map(esc).join(', ')}</span></div>`:''}
+        <div class="pills">${[...(x.pixeles||[]),...(x.herramientas||[])].map(y=>`<span class="pill">${esc(y)}</span>`).join('')}</div>
+        ${x.error?`<div class="meta"><span class="tag">inaccesible</span><span>${esc(x.error)}</span></div>`:''}
+      </div></article>`).join('') + '</div>'
+   : nada('Embudo sin rastrear.'))
+
+/* ═════════ oferta ═════════ */
+const of = S.oferta || {}
+const filas = [['Producto','producto'],['Promesa','promesa'],['Mecanismo','mecanismo'],
+  ['Formato','formato'],['Precio','precio'],['Precio ancla','ancla'],['Garantía','garantia'],
+  ['Urgencia','urgencia'],['Cómo venden','como_vende']]
+H += sec('oferta', false, 'La oferta',
+  'Lo que no dicen también es dato: sin precio y con “reserva una llamada” es venta por teléfono y ticket alto.',
+  Object.keys(of).length ? `<table><tbody>${filas.map(([l,k])=>
+    `<tr><th style="width:190px;border-bottom:1px solid var(--linea);padding-bottom:16px">${l}</th>
+     <td>${of[k]?esc(of[k]):'<span class="nada">sin dato</span>'}</td></tr>`).join('')}
+    ${(of.bonus||[]).length?`<tr><th style="border-bottom:1px solid var(--linea);padding-bottom:16px">Bonus</th><td>${of.bonus.map(esc).join(' · ')}</td></tr>`:''}
+    </tbody></table>${of.evidencia?`<p class="ev">evidencia: ${(of.evidencia||[]).map(esc).join(' · ')}</p>`:''}` : '')
+
+/* ═════════ avatar ═════════ */
+const av = S.avatar || []
+H += sec('avatar', false, 'A quién le hablan',
+  'Si hay dos avatares, son dos. Un avatar promedio es un avatar que no existe.',
+  av.length ? `<div class="bloques">${av.map(a=>`<div class="bloque">
+    <h4>${esc(a.nombre)}${a.peso!=null?` · ${Math.round(a.peso*100)}%`:''}</h4>
+    <p style="font-size:14.5px;margin:0 0 18px;line-height:1.55">${esc(a.descripcion||'')}</p>
+    ${(a.objeciones||[]).length?`<ul>${a.objeciones.map(o=>`<li>“${esc(o)}”</li>`).join('')}</ul>`:''}
+    <p class="ev">${(a.senales||[]).slice(0,8).map(esc).join(' · ')}</p></div>`).join('')}</div>` : '')
+
+/* ═════════ veredicto ═════════ */
+const lista = (t, arr) => (arr||[]).length ? `<div class="bloque"><h4>${t}</h4><ul>${
+  arr.map(x=>typeof x==='string'?`<li>${esc(x)}</li>`
+    :`<li><b>${esc(x.que)}</b>${x.porque?`<em>${esc(x.porque)}</em>`:''}${
+      (x.evidencia||[]).length?`<div class="ev">${x.evidencia.map(esc).join(' · ')}</div>`:''}</li>`).join('')}</ul></div>` : ''
+const vd = lista('Qué robar', S.que_robar) + lista('Qué evitar', S.que_evitar) + lista('Qué hueco dejan', S.hueco)
+H += sec('veredicto', true, 'Veredicto',
+  'Lo que es transferible, lo que ya probaron y no rindió, y por dónde no están mirando.',
+  vd ? `<div class="bloques">${vd}</div>${(S.hipotesis||[]).length?`<h3>Hipótesis · no probado</h3>${
+    S.hipotesis.map(h=>`<p class="hipo">${esc(h)}</p>`).join('')}`:''}` : '')
+
+/* ═════════ fuentes ═════════ */
+const fu = D.fuentes || []
+const coste = fu.reduce((a,f)=>a+(f.coste_usd||0),0)
+H += sec('fuentes', false, 'De dónde sale cada número', '',
+  fu.length ? `${fu.some(f=>f.fiabilidad!=='alta')?'<div class="aviso">Parte de los datos viene de raspado de pantalla, no de una API: son cifras redondeadas y a veces mentirosas. Están marcadas abajo.</div>':''}
+  <table><thead><tr><th>Qué</th><th>Cómo</th><th>N</th><th>Fiabilidad</th><th>Coste</th><th>Cuándo</th></tr></thead><tbody>
+  ${fu.map(f=>`<tr><td><b>${esc(f.que)}</b>${f.notas?`<em style="display:block;color:var(--gris);font-size:12.5px;font-style:normal;margin-top:4px">${esc(f.notas)}</em>`:''}</td>
+    <td class="ev" style="margin:0">${esc(f.como)}</td><td class="n">${f.n??'—'}</td>
+    <td>${f.fiabilidad==='alta'?'alta':`<span class="tag">${esc(f.fiabilidad)}</span>`}</td>
+    <td class="n">${f.coste_usd?'$'+f.coste_usd.toFixed(2):'—'}</td><td class="n">${fecha(f.cuando)}</td></tr>`).join('')}
+  </tbody></table>` : '')
+
+H += `<footer><div class="env">
+  Radiografía generada con <b>/competidor</b> el ${fecha(D.meta?.generado)} · país de la Ads Library ${esc(D.meta?.pais_ads||'—')}${coste?` · coste de extracción $${coste.toFixed(2)}`:' · coste de extracción $0,00'}<br>
+  Solo fuentes públicas: perfiles abiertos, Meta Ads Library y páginas accesibles sin credenciales. Ningún formulario enviado, ninguna compra, ninguna interacción con las cuentas analizadas.<br>
+  Las cifras son las que las plataformas muestran públicamente y pueden estar redondeadas. Lo marcado como hipótesis no está probado.
+</div></footer>`
+
+document.getElementById('app').innerHTML = H
+
+/* ═════════ vida al hacer scroll ═════════ */
+const suave = !matchMedia('(prefers-reduced-motion: reduce)').matches
+const ojo = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return
+  e.target.classList.add('on')
+  ojo.unobserve(e.target)
+  if (suave) e.target.querySelectorAll('[data-cuenta]').forEach(el => {
+    const fin = +el.dataset.cuenta
+    if (!fin) { el.textContent = fin.toLocaleString('es-ES'); return }
+    let v = 0
+    const t = setInterval(() => {
+      v += Math.max(1, Math.ceil((fin - v) / 8))
+      if (v >= fin) { v = fin; clearInterval(t) }
+      el.textContent = v.toLocaleString('es-ES')
+    }, 32)
+  })
+}), { threshold: 0, rootMargin: '0px 0px -10% 0px' })
+/* threshold 0, no un porcentaje: una sección más alta que la ventana nunca llega a
+   estar visible al 16 %, así que con un umbral proporcional no se revelaba jamás
+   y se quedaba en blanco. El rootMargin negativo la dispara un poco antes del borde. */
+document.querySelectorAll('[data-rev]').forEach(el => ojo.observe(el))
+if (!suave) document.querySelectorAll('[data-rev]').forEach(el => el.classList.add('on'))
+
+const prog = document.getElementById('prog')
+addEventListener('scroll', () => {
+  const h = document.documentElement.scrollHeight - innerHeight
+  prog.style.width = (h > 0 ? scrollY / h * 100 : 0) + '%'
+}, { passive: true })
+</script>
+</body>
+</html>
